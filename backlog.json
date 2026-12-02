@@ -1,0 +1,80 @@
+[
+  {
+    "id": "TA-001",
+    "milestone": "M0 Owner validation and approval",
+    "title": "Owner validation and approval",
+    "body": "## Objective\nConfirm scope, difficult problem, success criteria, environment and Meridian approval.\n\n## Acceptance baseline (draft)\nOwner records decisions and approval; no coding starts before approval.\n\n## Readiness\nValidate business rules, dependencies and test cases with owner before implementation.\n\n## Dependencies\nNone\n\n## Definition of done\nSee docs/development/QUALITY.md. Do not start coding before Meridian approval."
+  },
+  {
+    "id": "TA-002",
+    "milestone": "M1 Project foundation",
+    "title": "Project foundation",
+    "body": "## Objective\nInitialize Laravel, Livewire, Bootstrap and compatible local infrastructure.\n\n## Acceptance baseline (draft)\nApplication boots; baseline test and lint run successfully.\n\n## Readiness\nValidate business rules, dependencies and test cases with owner before implementation.\n\n## Dependencies\nTA-001\n\n## Definition of done\nSee docs/development/QUALITY.md. Do not start coding before Meridian approval."
+  },
+  {
+    "id": "TA-003",
+    "milestone": "M2 Organizations and tenancy",
+    "title": "Organizations and tenancy",
+    "body": "## Objective\nOrganization membership, tenant context and scoped persistence\n\n## Acceptance baseline (draft)\nTwo fictitious organizations cannot read or change each other\u2019s records.\n\n## Readiness\nValidate business rules, dependencies and test cases with owner before implementation.\n\n## Dependencies\nTA-002\n\n## Definition of done\nSee docs/development/QUALITY.md. Do not start coding before Meridian approval."
+  },
+  {
+    "id": "TA-004",
+    "milestone": "M3 Roles and permissions",
+    "title": "Roles and permissions",
+    "body": "## Objective\nConfigurable roles, permission catalog, policy checks and conditional views\n\n## Acceptance baseline (draft)\nPermitted and denied users produce expected UI and server outcomes.\n\n## Readiness\nValidate business rules, dependencies and test cases with owner before implementation.\n\n## Dependencies\nTA-003\n\n## Definition of done\nSee docs/development/QUALITY.md. Do not start coding before Meridian approval."
+  },
+  {
+    "id": "TA-005",
+    "milestone": "M4 Subscriptions",
+    "title": "Subscriptions",
+    "body": "## Objective\nPlans, feature entitlements and simulated subscription lifecycle\n\n## Acceptance baseline (draft)\nPlan changes affect enabled operations according to owner-approved rules.\n\n## Readiness\nValidate business rules, dependencies and test cases with owner before implementation.\n\n## Dependencies\nTA-004\n\n## Definition of done\nSee docs/development/QUALITY.md. Do not start coding before Meridian approval."
+  },
+  {
+    "id": "TA-006",
+    "milestone": "M5 Equipment and technical records",
+    "title": "Equipment and technical records",
+    "body": "## Objective\nEquipment registration, technical attributes, assignment and history\n\n## Acceptance baseline (draft)\nCreate an asset, update its technical record and retrieve its history.\n\n## Readiness\nValidate business rules, dependencies and test cases with owner before implementation.\n\n## Dependencies\nTA-005\n\n## Definition of done\nSee docs/development/QUALITY.md. Do not start coding before Meridian approval."
+  },
+  {
+    "id": "TA-007",
+    "milestone": "M6 Stock and inventory",
+    "title": "Stock and inventory",
+    "body": "## Objective\nEquipment stock, parts, locations and movement records\n\n## Acceptance baseline (draft)\nStock balances reconcile with approved movements and invalid movements are rejected.\n\n## Readiness\nValidate business rules, dependencies and test cases with owner before implementation.\n\n## Dependencies\nTA-006\n\n## Definition of done\nSee docs/development/QUALITY.md. Do not start coding before Meridian approval."
+  },
+  {
+    "id": "TA-008",
+    "milestone": "M7 Warranties",
+    "title": "Warranties",
+    "body": "## Objective\nCoverage, dates, warranty records and repair linkage\n\n## Acceptance baseline (draft)\nCoverage status is computed consistently using approved date and coverage rules.\n\n## Readiness\nValidate business rules, dependencies and test cases with owner before implementation.\n\n## Dependencies\nTA-007\n\n## Definition of done\nSee docs/development/QUALITY.md. Do not start coding before Meridian approval."
+  },
+  {
+    "id": "TA-009",
+    "milestone": "M8 Repairs and maintenance",
+    "title": "Repairs and maintenance",
+    "body": "## Objective\nDiagnosis, repair status, parts used and technical history\n\n## Acceptance baseline (draft)\nA completed repair records its approved effects on the equipment and inventory.\n\n## Readiness\nValidate business rules, dependencies and test cases with owner before implementation.\n\n## Dependencies\nTA-008\n\n## Definition of done\nSee docs/development/QUALITY.md. Do not start coding before Meridian approval."
+  },
+  {
+    "id": "TA-010",
+    "milestone": "M9 Technical work",
+    "title": "Technical work",
+    "body": "## Objective\nAssignment, progress and completion of technician work\n\n## Acceptance baseline (draft)\nAuthorized users can assign and complete work with an auditable history.\n\n## Readiness\nValidate business rules, dependencies and test cases with owner before implementation.\n\n## Dependencies\nTA-009\n\n## Definition of done\nSee docs/development/QUALITY.md. Do not start coding before Meridian approval."
+  },
+  {
+    "id": "TA-011",
+    "milestone": "M10 Development work",
+    "title": "Development work",
+    "body": "## Objective\nProject and developer task tracking\n\n## Acceptance baseline (draft)\nAssigned developers update tasks under approved workflow rules.\n\n## Readiness\nValidate business rules, dependencies and test cases with owner before implementation.\n\n## Dependencies\nTA-010\n\n## Definition of done\nSee docs/development/QUALITY.md. Do not start coding before Meridian approval."
+  },
+  {
+    "id": "TA-012",
+    "milestone": "M11 Reporting",
+    "title": "Reporting",
+    "body": "## Objective\nOperational summaries and filtered reports\n\n## Acceptance baseline (draft)\nReport totals agree with scoped source records.\n\n## Readiness\nValidate business rules, dependencies and test cases with owner before implementation.\n\n## Dependencies\nTA-011\n\n## Definition of done\nSee docs/development/QUALITY.md. Do not start coding before Meridian approval."
+  },
+  {
+    "id": "TA-013",
+    "milestone": "M12 Integrated validation",
+    "title": "Integrated validation",
+    "body": "## Objective\nRun end-to-end flows and resolve failures.\n\n## Acceptance baseline (draft)\nDocument actual test results and outstanding defects.\n\n## Readiness\nValidate business rules, dependencies and test cases with owner before implementation.\n\n## Dependencies\nTA-012\n\n## Definition of done\nSee docs/development/QUALITY.md. Do not start coding before Meridian approval."
+  }
+]
