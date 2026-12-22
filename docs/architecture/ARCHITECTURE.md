@@ -1,10 +1,11 @@
-# Architecture — draft
-PHP / Laravel, Livewire, Blade, Bootstrap 5; PostgreSQL, Redis and Docker Compose are proposed. Pin compatible versions after inspecting the authorized environment.
+# Architecture — draft (superseded where conflicting by the approved scope)
 
-Modular monolith with Domain, Application, Infrastructure and Presentation boundaries where useful. Domain rules must not depend on Livewire. Application use cases own transaction boundaries; persistence adapters implement domain contracts. Avoid abstraction without a demonstrated need.
+The approved project is an immutable custody and traceability event ledger. Laravel is allowed for project structure, migrations and console commands. The engine is plain PHP using DDD and Hexagonal Architecture; persistence adapters use PDO, not Eloquent. PostgreSQL is preferred where supported; SQLite WAL is the fallback where necessary.
 
-Modules: Organizations, Identity, Subscriptions, Assets, Inventory, Warranties, Repairs, WorkOrders, Development, Reporting. Module contracts and dependencies must be reviewed before implementation.
+The engine design covers append-only event storage, event stream versions and idempotency keys, the invariants that stock cannot become negative and that each equipment item has at most one holder, rebuildable projections and historical as-of state, and retroactive corrections with revalidation of subsequent events. An independent reference model and a fictional-data simulator are part of the approved scope but are not implemented.
 
-Tenant context is mandatory for organization-owned records and background jobs. Proposed shared database with organization_id, scoped queries and tenant-aware foreign keys/unique constraints. Confirm model through an ADR. Platform administration must have explicit policies.
+Domain rules must not depend on Laravel, Eloquent or any UI framework. Application use cases own transaction boundaries; persistence adapters implement domain contracts. Avoid abstraction without a demonstrated need.
 
-No production services or credentials. Simulated billing adapter. Use deterministic factories and seeders. Redis is optional until needed; avoid assuming the desktop supports containers.
+The former modular-monolith module list, tenant scoping and subscription model below were draft SaaS assumptions retained for provenance. They are not approved requirements and must not be implemented as-is. Re-baseline the architecture during the authorized engine work session.
+
+No production services or credentials. Use fictional data. Redis is optional until needed; avoid assuming the desktop supports containers. The existing local PostgreSQL Docker setup is environment infrastructure, not an Alignerr desktop dependency.

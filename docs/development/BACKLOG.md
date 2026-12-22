@@ -1,6 +1,8 @@
-# Backlog — preliminary
+# Backlog — preliminary (superseded by the approved scope)
 
-Ordered milestones are proposed, not approved session allocations. Each item is an epic to refine before development.
+The approved event-ledger scope takes precedence over the SaaS CRUD epics listed below. This table is draft provenance pending re-baselining during the authorized engine work session; do not implement from it as-is.
+
+Approved scope areas, not a sprint plan: append-only event storage, stream versions and idempotency keys, the stock and single-holder invariants, rebuildable projections and as-of state, retroactive corrections with revalidation, an independent reference model and a fictional-data simulator.
 
 | ID | Milestone | Objective |
 |---|---|---|
