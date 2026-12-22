@@ -1,4 +1,7 @@
 # Product requirements — draft
+
+> **Scope note:** Superseded where conflicting by the approved Meridian event-ledger scope in `README.md`. This draft is retained for provenance only.
+
 ## Owner-stated scope
 Subscription-based platform for equipment inventory, technical equipment records, repairs, warranties, and work performed by technicians and developers.
 ## Proposed organization

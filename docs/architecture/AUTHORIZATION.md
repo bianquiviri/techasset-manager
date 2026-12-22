@@ -1,4 +1,7 @@
 # Authorization — draft
+
+> **Scope note:** Draft SaaS authorization material retained for provenance. The approved event-ledger scope does not include these roles, subscription entitlements or Livewire actions; do not implement from this draft during foundation cleanup.
+
 ## Policy model
 Require authenticated membership, active organization context, applicable subscription entitlement, operation permission and resource-level scope. Deny by default. Never trust a tenant identifier supplied by the browser. Explicitly authorize every Livewire mutation, controller and export; hidden buttons are not a security boundary.
 

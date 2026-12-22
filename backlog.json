@@ -9,7 +9,7 @@
     "id": "TA-002",
     "milestone": "M1 Project foundation",
     "title": "Project foundation",
-    "body": "## Objective\nInitialize Laravel, Livewire, Bootstrap and compatible local infrastructure.\n\n## Acceptance baseline (draft)\nApplication boots; baseline test and lint run successfully.\n\n## Readiness\nValidate business rules, dependencies and test cases with owner before implementation.\n\n## Dependencies\nTA-001\n\n## Definition of done\nSee docs/development/QUALITY.md. Do not start coding before Meridian approval."
+    "body": "## Objective\nInitialize the Laravel 13 and Vite foundation with a framework-neutral Blade page; do not install Livewire or Bootstrap.\n\n## Scope note\nThe approved event-ledger scope supersedes the SaaS epics in this backlog; re-baseline during the authorized engine work session.\n\n## Acceptance baseline (draft)\nApplication boots; baseline test and lint run successfully.\n\n## Readiness\nValidate business rules, dependencies and test cases with owner before implementation.\n\n## Dependencies\nTA-001\n\n## Definition of done\nSee docs/development/QUALITY.md. Do not start coding before Meridian approval."
   },
   {
     "id": "TA-003",
