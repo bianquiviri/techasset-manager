@@ -2,13 +2,16 @@
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Str;
 
 uses(RefreshDatabase::class);
 
 it('shows the application shell to authenticated users', function () {
+    $email = Str::lower(Str::random(12)).'@localhost';
+    $name = 'user-'.Str::lower(Str::random(10));
     $user = User::factory()->create([
-        'name' => 'Alex Admin',
-        'email' => 'alex@example.test',
+        'name' => $name,
+        'email' => $email,
     ]);
 
     $response = $this->actingAs($user)->get('/dashboard');
@@ -16,8 +19,8 @@ it('shows the application shell to authenticated users', function () {
     $response->assertOk()
         ->assertSee('Dashboard')
         ->assertSee('Operational dashboard')
-        ->assertSee('Alex Admin')
-        ->assertSee('alex@example.test')
+        ->assertSee($name)
+        ->assertSee($email)
         ->assertSee('Log out')
         ->assertSee('Planned')
         ->assertDontSee('Sign up')

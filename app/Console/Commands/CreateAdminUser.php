@@ -15,8 +15,7 @@ class CreateAdminUser extends Command
      */
     protected $signature = 'app:create-admin
         {--name= : The administrator full name}
-        {--email= : The administrator email address}
-        {--password= : The administrator password (omit to be prompted securely)}';
+        {--email= : The administrator email address}';
 
     /**
      * @var string
@@ -27,10 +26,8 @@ class CreateAdminUser extends Command
     {
         $name = $this->option('name') ?: $this->ask('Administrator name');
         $email = $this->option('email') ?: $this->ask('Administrator email');
-        $password = $this->option('password') ?: $this->secret('Administrator password (input hidden)');
-        $passwordConfirmation = $this->option('password')
-            ? $password
-            : $this->secret('Confirm administrator password');
+        $password = $this->secret('Administrator password (input hidden)');
+        $passwordConfirmation = $this->secret('Confirm administrator password');
 
         $validator = Validator::make(
             [
@@ -60,7 +57,7 @@ class CreateAdminUser extends Command
             'password' => Hash::make($password),
         ]);
 
-        $this->info("Administrator user created: {$user->email}");
+        $this->info('Administrator user created.');
 
         return self::SUCCESS;
     }

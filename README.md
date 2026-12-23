@@ -105,13 +105,13 @@ No default credentials are shipped. Create the first local administrator after m
 php artisan app:create-admin
 ```
 
-The command prompts for name, email, and a hidden password. For non-interactive local setup you may pass options:
+The command prompts for name, email, and a hidden password with confirmation. You may optionally supply `--name` and `--email` as command-line arguments; the password is always entered interactively through the hidden prompt and confirmation and must never be passed as a command-line argument.
 
 ```bash
-php artisan app:create-admin --name="Local Admin" --email="admin@example.test" --password="use-a-strong-local-password"
+php artisan app:create-admin --name="<administrator-name>" --email="<administrator-email>"
 ```
 
-Use fictional/local-only credentials. Do not commit credentials or `.env` values.
+Use a fictional/local-only email address and a strong password. Do not use real personal data and do not commit credentials or `.env` values.
 
 ### Password recovery
 
