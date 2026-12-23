@@ -5,6 +5,7 @@ use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Str;
 
 uses(RefreshDatabase::class);
 
@@ -32,7 +33,7 @@ it('sends a reset link when the account exists and always returns a generic stat
 
 it('returns a generic status even when the email does not exist', function () {
     $response = $this->from('/forgot-password')->post('/forgot-password', [
-        'email' => 'missing@example.com',
+        'email' => Str::lower(Str::random(12)).'@localhost',
     ]);
 
     $response->assertRedirect('/forgot-password');
@@ -61,15 +62,16 @@ it('resets the password with a valid token', function () {
     Notification::fake();
 
     $user = User::factory()->create();
+    $newPassword = Str::random(32);
 
     $this->post('/forgot-password', ['email' => $user->email]);
 
-    Notification::assertSentTo($user, ResetPassword::class, function (ResetPassword $notification) use ($user) {
+    Notification::assertSentTo($user, ResetPassword::class, function (ResetPassword $notification) use ($user, $newPassword) {
         $response = $this->post('/reset-password', [
             'token' => $notification->token,
             'email' => $user->email,
-            'password' => 'new-password',
-            'password_confirmation' => 'new-password',
+            'password' => $newPassword,
+            'password_confirmation' => $newPassword,
         ]);
 
         $response->assertRedirect(route('login'));
@@ -78,17 +80,18 @@ it('resets the password with a valid token', function () {
         return true;
     });
 
-    expect(Hash::check('new-password', $user->fresh()->password))->toBeTrue();
+    expect(Hash::check($newPassword, $user->fresh()->password))->toBeTrue();
 });
 
 it('rejects an invalid reset token', function () {
     $user = User::factory()->create();
+    $newPassword = Str::random(32);
 
     $response = $this->from('/reset-password/invalid-token')->post('/reset-password', [
         'token' => 'invalid-token',
         'email' => $user->email,
-        'password' => 'new-password',
-        'password_confirmation' => 'new-password',
+        'password' => $newPassword,
+        'password_confirmation' => $newPassword,
     ]);
 
     $response->assertRedirect('/reset-password/invalid-token');

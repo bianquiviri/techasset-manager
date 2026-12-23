@@ -2,6 +2,7 @@
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Str;
 
 uses(RefreshDatabase::class);
 
@@ -21,13 +22,14 @@ it('redirects guests from the dashboard to login', function () {
 });
 
 it('authenticates users with valid credentials', function () {
+    $password = Str::random(32);
     $user = User::factory()->create([
-        'password' => 'password',
+        'password' => $password,
     ]);
 
     $response = $this->post('/login', [
         'email' => $user->email,
-        'password' => 'password',
+        'password' => $password,
     ]);
 
     $this->assertAuthenticatedAs($user);
@@ -35,13 +37,14 @@ it('authenticates users with valid credentials', function () {
 });
 
 it('does not authenticate users with an invalid password', function () {
+    $password = Str::random(32);
     $user = User::factory()->create([
-        'password' => 'password',
+        'password' => $password,
     ]);
 
     $response = $this->from('/login')->post('/login', [
         'email' => $user->email,
-        'password' => 'wrong-password',
+        'password' => Str::random(32),
     ]);
 
     $this->assertGuest();
@@ -51,8 +54,8 @@ it('does not authenticate users with an invalid password', function () {
 
 it('does not authenticate users with an unknown email', function () {
     $response = $this->from('/login')->post('/login', [
-        'email' => 'missing@example.com',
-        'password' => 'password',
+        'email' => Str::lower(Str::random(12)).'@localhost',
+        'password' => Str::random(32),
     ]);
 
     $this->assertGuest();
@@ -86,20 +89,21 @@ it('redirects authenticated users away from the login screen', function () {
 });
 
 it('rate limits repeated failed login attempts', function () {
+    $password = Str::random(32);
     $user = User::factory()->create([
-        'password' => 'password',
+        'password' => $password,
     ]);
 
     foreach (range(1, 5) as $attempt) {
         $this->from('/login')->post('/login', [
             'email' => $user->email,
-            'password' => 'wrong-password',
+            'password' => Str::random(32),
         ]);
     }
 
     $response = $this->from('/login')->post('/login', [
         'email' => $user->email,
-        'password' => 'wrong-password',
+        'password' => Str::random(32),
     ]);
 
     $this->assertGuest();
