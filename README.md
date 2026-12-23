@@ -77,6 +77,57 @@ npm run build   # Production build into public/build/ with manifest.json
 
 Vite is retained as the build tool. Its entry points are intentionally minimal and framework-neutral; no Bootstrap, Popper, Tailwind or Livewire packages are installed. The production build output is generated locally and is not source code.
 
+## Application entry and local authentication (TA-002.3)
+
+The root URL serves a public landing page. Operational routes are protected by Laravel session authentication.
+
+### Routes
+
+| Route | Access | Purpose |
+| --- | --- | --- |
+| `GET /` | Public | Landing page |
+| `GET /login` | Guest only | Sign-in form |
+| `POST /login` | Guest only | Authenticate session |
+| `POST /logout` | Authenticated | End session |
+| `GET /forgot-password` | Guest only | Password reset request form |
+| `POST /forgot-password` | Guest only | Send reset link |
+| `GET /reset-password/{token}` | Guest only | Password reset form |
+| `POST /reset-password` | Guest only | Update password |
+| `GET /dashboard` | Authenticated | Protected application shell / dashboard placeholder |
+
+Public self-registration is intentionally unavailable.
+
+### Initialize the first administrator
+
+No default credentials are shipped. Create the first local administrator after migrations:
+
+```bash
+php artisan app:create-admin
+```
+
+The command prompts for name, email, and a hidden password. For non-interactive local setup you may pass options:
+
+```bash
+php artisan app:create-admin --name="Local Admin" --email="admin@example.test" --password="use-a-strong-local-password"
+```
+
+Use fictional/local-only credentials. Do not commit credentials or `.env` values.
+
+### Password recovery
+
+Password recovery uses Laravel's native password reset broker and the existing `password_reset_tokens` table. The default local mailer is `MAIL_MAILER=log` (`.env.example`), so reset links are written to the local application log (`storage/logs/laravel.log`) instead of being sent by an external mail service. If you need real email delivery, configure a local mail transport in your untracked `.env`; no external mail service is required by the code.
+
+### Offline runtime requirements
+
+After dependencies are installed and frontend assets are built, the landing/authentication flow runs locally with no Internet access:
+
+- No CDN or remotely hosted fonts, icons, images, CSS, or JavaScript.
+- No external API or third-party identity provider.
+- UI uses system fonts and local Vite-built assets (`resources/css/app.css`, `resources/js/app.js`).
+- Session, cache, queue, and mail defaults in `.env.example` are local (`database`/`log`).
+
+One-time network access may be required only to install Composer/npm dependencies. Runtime operation does not require network access.
+
 ## Tests and code style
 
 ```bash
@@ -84,9 +135,11 @@ php artisan test
 ./vendor/bin/pint --test
 ```
 
-The feature tests cover the main route and the presence of Vite-built CSS and JavaScript assets in the rendered page. The Vite asset assertions require `npm run build` to have been run first.
+The feature tests cover the landing page, authentication flow, protected dashboard, database configuration, and the presence of Vite-built CSS and JavaScript assets in the rendered page. The Vite asset assertions require `npm run build` to have been run first.
 
-The fast automated test configuration uses SQLite in memory: `phpunit.xml` sets `DB_CONNECTION=sqlite` and `DB_DATABASE=:memory:`. Tests therefore need no external service. PostgreSQL 18 is the preferred development database; the existing local Docker-hosted PostgreSQL setup is environment infrastructure and is not required to run the test suite. PostgreSQL-specific integration testing requires a separate, isolated strategy and is not part of the current foundation. Do not run destructive database commands against development data.
+Application/feature tests use an isolated in-memory SQLite database: `phpunit.xml` forces `DB_CONNECTION=sqlite`, `DB_SQLITE_DATABASE=:memory:`, and `DB_SQLITE_URL=` (empty). `config/database.php` reads `DB_SQLITE_*` for SQLite and `DB_PGSQL_*` (falling back to the shared `DB_*` variables) for PostgreSQL, so test settings never rewrite the `pgsql` connection to `:memory:`; runtime `.env` values are unchanged. The PostgreSQL-specific event store migration keeps `protected $connection = 'pgsql'` and uses `shouldRun()` to run only when the default connection is PostgreSQL, so SQLite test runs do not touch PostgreSQL tables.
+
+The Event Store integration and concurrency tests (`tests/Feature/Engine/EventStore/PostgresEventStoreTest.php` and `PostgresConcurrencyTest.php`) are the exception: they build a dedicated PDO connection from your untracked `.env` (`DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`) and therefore require the local PostgreSQL service to be running. To run just the SQLite-backed tests without PostgreSQL, use a filter such as `php artisan test --filter=AuthenticationTest`. Do not run destructive database commands against development data.
 
 ## Optional infrastructure
 
