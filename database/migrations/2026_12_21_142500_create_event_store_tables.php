@@ -9,7 +9,20 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
+    /**
+     * Event store tables are PostgreSQL-specific (triggers/functions).
+     */
     protected $connection = 'pgsql';
+
+    /**
+     * Only run this PostgreSQL-specific migration against a PostgreSQL default
+     * connection. Isolated SQLite test runs skip it; PostgreSQL runtime and
+     * Event Store integration tests continue to use the explicit pgsql connection.
+     */
+    public function shouldRun(): bool
+    {
+        return config('database.default') === 'pgsql';
+    }
 
     public function up(): void
     {
